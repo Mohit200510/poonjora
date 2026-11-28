@@ -638,3 +638,68 @@
 .breadcrumbBar .breadcrumb {
   margin-bottom: 0;
 }
+
+
+
+/* =========================================
+   PRODUCT VARIANT DROPDOWN
+========================================= */
+
+.variantSelect {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  margin: 4px 0 6px;
+  padding: 7px 9px;
+
+  background: transparent;
+  border: 1px solid rgba(54, 1, 79, 0.22);
+  border-radius: 8px;
+
+  color: #36014f;
+  font-family: "inter", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+
+  cursor: pointer;
+  outline: none;
+
+  transition: border-color 0.2s ease;
+}
+
+.variantSelect:focus,
+.variantSelect:active {
+  outline: none;
+  box-shadow: none;
+  border-color: rgba(54, 1, 79, 0.35);
+}
+
+.variantSelect:focus-visible {
+  outline: 1px solid #36014f;
+  outline-offset: 0;
+}
+
+/* DISABLED CART CONTROLS */
+
+.cartButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.desktopQtyControl button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* DESKTOP VARIANT DROPDOWN SPACING */
+
+@media screen and (min-width: 600px) {
+  .variantSelect {
+    margin-top: 12px;
+  }
+}

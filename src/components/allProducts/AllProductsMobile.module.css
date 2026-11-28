@@ -443,3 +443,79 @@
     padding: 28px 0;
   }
 }
+
+
+
+/* =========================================
+   FEATURED PRODUCTS STYLE — MOBILE VARIANTS
+========================================= */
+
+@media screen and (max-width: 599px) {
+
+  .mobileVariantSelect {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    margin: 4px 0 6px;
+    padding: 7px 9px;
+
+    background: transparent;
+    border: 1px solid rgba(54, 1, 79, 0.22);
+    border-radius: 8px;
+
+    color: #36014f;
+    font-family: "inter", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+
+    box-sizing: border-box;
+  }
+
+  /* CONSISTENT PRODUCT NAME HEIGHT */
+
+  .mobileName {
+    min-height: 38px;
+    line-height: 19px;
+    margin: 0 0 6px;
+  }
+
+  /* MATCH FEATURED PRODUCTS PRICE SPACING */
+
+  .mobilePrice {
+    margin: 4px 0 0;
+    gap: 5px 8px;
+  }
+
+  /* MATCH FEATURED PRODUCTS DISCOUNT COLOR */
+
+  .mobileBadge {
+    background: var(--color-accent, #f4b942);
+  }
+
+  /* DISABLED CART CONTROLS */
+
+  .mobileCartButton:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .mobileQtyControl button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@media screen and (max-width: 359px) {
+
+  .mobileVariantSelect {
+    font-size: 11px;
+    padding: 7px 6px;
+  }
+
+  .mobileName {
+    min-height: 34px;
+    line-height: 17px;
+  }
+}
+
