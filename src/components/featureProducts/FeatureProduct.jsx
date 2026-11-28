@@ -158,10 +158,17 @@ function FeatureProduct({ product }) {
             ))}
           </select>
         ) : (
-          <h4 className={styles.featureProductBoxWeight}>
-            {product.weight}
-          </h4>
-        )}
+          <select
+           className={styles.variantSelect}
+            value="default"
+           onClick={e => e.stopPropagation()}
+           aria-label={`Pack size for ${product.name}`}
+           >
+           <option value="default">
+          {product.weight || "Standard Pack"} — ₹{price}
+         </option>
+          </select>
+         )}
 
         <div className={styles.featureProductBoxPrice}>
           <h4>₹{price}</h4>
