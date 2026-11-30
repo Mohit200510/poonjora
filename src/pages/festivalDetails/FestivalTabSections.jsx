@@ -167,6 +167,51 @@ const formatRitualDate = (value) => {
 function TimingsPanel({ muhurat, year }) {
   const data = muhurat?.[String(year)];
 
+  // Generic static festival timings
+  if (
+    data?.type === "static" &&
+    data?.status === "approved" &&
+    Array.isArray(data?.items) &&
+    data.items.length > 0
+  ) {
+    return (
+      <div className={styles.muhuratSection}>
+
+        <div className={styles.muhuratHeader}>
+          <div>
+            <h3>{data.title}</h3>
+            {data.location && (
+              <p>{data.location}</p>
+            )}
+          </div>
+
+          <span className={styles.muhuratTimezone}>
+            <Clock3 size={15} />
+            {data.timezone || "IST"}
+          </span>
+        </div>
+
+        <div className={styles.muhuratDates}>
+          {data.items.map((item, index) => (
+            <div key={index}>
+              <span>{item.label}</span>
+              <strong>{item.value}</strong>
+            </div>
+          ))}
+        </div>
+
+        {data.note && (
+          <p className={styles.muhuratDisclaimer}>
+            {data.note}
+          </p>
+        )}
+
+      </div>
+    );
+  }
+
+  // Existing Chhath Puja timings continue below
+
   if (
     data?.status !== "approved" ||
     !Array.isArray(data?.cities) ||
