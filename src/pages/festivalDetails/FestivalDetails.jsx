@@ -281,9 +281,18 @@ const content = festivalContent;
         if (error) throw error;
         if (!data?.success) throw new Error(data?.error || "Unable to fetch festival data.");
 
-        const festival = data.festivals?.find(
-  (item) => item.festivalType?.replaceAll("_", "-") === slug
-);
+       const festival = data.festivals?.find((item) => {
+  const festivalType = item.festivalType?.replaceAll("_", "-");
+
+  if (festivalType === "ekadashi") {
+    return item.name
+      ?.trim()
+      .toLowerCase()
+      .replace(/\s+/g, "-") === slug;
+  }
+
+  return festivalType === slug;
+});
 
         if (festival) {
           setFestivalData(festival);
