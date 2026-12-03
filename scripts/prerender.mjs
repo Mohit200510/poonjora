@@ -206,7 +206,11 @@ try {
 
     const canonicalUrl = `${SITE_URL}${route}/`;
 
-    const festivalHtml = renderFestivalSections(content, language);
+    const festivalHtml = renderFestivalSections(
+  content,
+  language,
+  year
+);
 
     if (
       typeof festivalHtml !== "string" ||
