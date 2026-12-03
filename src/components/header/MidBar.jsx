@@ -4,7 +4,7 @@ import styles from "./Header.module.css";
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // import logo from "../../assets/poonjora_logo.png";
-import logo from "../../assets/logooo.png";
+import logo from "../../assets/logoo.png";
 // import logo from "../../assets/recently.png";
 import SearchBar from './SearchBar';
 import Location from './Location';

@@ -369,9 +369,11 @@ if (!validYear) {
     <main className={styles.notFound}>
       <h1>Invalid festival year</h1>
       <p>Please select a valid year between 2000 and 2100.</p>
+      
       <Link to="/hindu-festival-calendar">
         Back to Festival Calendar
       </Link>
+
     </main>
   );
 }
