@@ -355,11 +355,11 @@ try {
     }
 
     sitemap = sitemap.replace(
-      "</urlset>",
-      `  <url>
+   "</urlset>",
+      ` <url>
     <loc>${escapedUrl}</loc>
   </url>
-</urlset>`
+  </urlset>`
     );
   }
 
