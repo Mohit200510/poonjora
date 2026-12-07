@@ -2,14 +2,15 @@ import {
   useState,
   useEffect,
   useRef,
-  useContext
+  useContext,
+  useCallback,
 } from "react";
 
 import { supabase } from "../../supabaseClient";
 
 import {
   LuMapPin,
-  LuCalendarDays
+  LuCalendarDays,
 } from "react-icons/lu";
 
 import styles from "./Panchang.module.css";
@@ -19,39 +20,34 @@ import PanchangDetails from "./PanchangDetails";
 
 import CityContext from "../../context/CityContext";
 
-
 // ======================================================
 // GET TODAY'S DATE IN INDIA
 // ======================================================
 
 const getTodayIST = () => {
-
-  const parts = new Intl.DateTimeFormat(
-    "en-GB",
-    {
-      timeZone: "Asia/Kolkata",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }
-  ).formatToParts(new Date());
-
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
 
   const get = (type) =>
-    parts.find(
-      (part) => part.type === type
-    )?.value;
-
+    parts.find((part) => part.type === type)?.value;
 
   return `${get("year")}-${get("month")}-${get("day")}`;
 };
+
+// ======================================================
+// DEFAULT CITY
+// ======================================================
 
 const DEFAULT_CITY = {
   id: 382,
   city: "Chandigarh",
   state: "Chandigarh",
-  latitude: 30.7333,
-  longitude: 76.7794,
+  latitude: 30.7334421,
+  longitude: 76.7797143,
 };
 
 // ======================================================
@@ -60,17 +56,11 @@ const DEFAULT_CITY = {
 
 function Panchang() {
 
-  // ----------------------------------------------------
-  // PANCHANG DATA
-  // ----------------------------------------------------
-
   const [panchangData, setPanchangData] =
     useState(null);
 
-
   const [selectedDate, setSelectedDate] =
-    useState("");
-
+    useState(getTodayIST);
 
   // ----------------------------------------------------
   // SHARED CITY
@@ -78,11 +68,12 @@ function Panchang() {
 
   const {
     selectedCity,
-    setSelectedCity
+    setSelectedCity,
   } = useContext(CityContext);
 
   const activeCity = selectedCity || DEFAULT_CITY;
 
+  const locationId = Number(activeCity.id);
 
   // ----------------------------------------------------
   // STATUS
@@ -91,10 +82,8 @@ function Panchang() {
   const [loading, setLoading] =
     useState(false);
 
-
   const [errorMessage, setErrorMessage] =
     useState("");
-
 
   // ----------------------------------------------------
   // REFS
@@ -102,127 +91,106 @@ function Panchang() {
 
   const requestId = useRef(0);
 
-  const cityRef = useRef(null);
-
-  const dateRef = useRef("");
-
-
   // ====================================================
   // FETCH PANCHANG
   // ====================================================
 
-  const fetchPanchang = async (city) => {
+  const fetchPanchang = useCallback(
+    async (cityId, date) => {
 
-    if (!city) return;
-
-
-    const currentRequest =
-      ++requestId.current;
-
-
-    setLoading(true);
-
-    setErrorMessage("");
-
-    setPanchangData(null);
-
-
-    try {
-
-      const {
-        data,
-        error
-      } =
-        await supabase.functions.invoke(
-          "get-panchang",
-          {
-            body: {
-
-              latitude:
-                city.latitude,
-
-              longitude:
-                city.longitude,
-
-            },
-          }
-        );
-
-
-      // Ignore older requests
       if (
-        currentRequest !==
-        requestId.current
+        !Number.isSafeInteger(cityId) ||
+        cityId <= 0
       ) {
+        setErrorMessage(
+          "कृपया सही शहर चुनें।"
+        );
         return;
       }
 
+      const currentRequest =
+        ++requestId.current;
 
-      if (error) {
-        throw error;
-      }
+      setLoading(true);
 
+      setErrorMessage("");
 
-      if (
-        data?.status !== "ok" ||
-        !data?.data?.sunrise
-      ) {
+      setPanchangData(null);
 
-        throw new Error(
-          "Invalid Panchang response"
+      try {
+
+        const { data, error } =
+          await supabase.functions.invoke(
+            "get-panchang-v2",
+            {
+              body: {
+                location_id: cityId,
+                date: date,
+              },
+            }
+          );
+
+        // Ignore older requests
+
+        if (
+          currentRequest !==
+          requestId.current
+        ) {
+          return;
+        }
+
+        if (error) {
+          throw error;
+        }
+
+        // Validate the new backend response
+
+        if (
+          data?.success !== true ||
+          !data?.panchang?.sunrise ||
+          !data?.panchang?.sunset ||
+          !data?.transitions ||
+          data?.date !== date
+        ) {
+          throw new Error(
+            "Invalid Panchang response"
+          );
+        }
+
+        setPanchangData(data);
+
+      } catch (error) {
+
+        if (
+          currentRequest !==
+          requestId.current
+        ) {
+          return;
+        }
+
+        console.error(
+          "Panchang error:",
+          error
         );
 
-      }
+        setErrorMessage(
+          "पंचांग लोड नहीं हो सका। कृपया पुनः प्रयास करें।"
+        );
 
+      } finally {
 
-      const date =
-        data.data.sunrise.slice(0, 10);
-
-
-      dateRef.current = date;
-
-
-      setSelectedDate(date);
-
-      setPanchangData(data);
-
-
-    } catch (error) {
-
-      if (
-        currentRequest !==
-        requestId.current
-      ) {
-        return;
-      }
-
-
-      console.error(
-        "Panchang error:",
-        error
-      );
-
-
-      setErrorMessage(
-        "पंचांग लोड नहीं हो सका। कृपया पुनः प्रयास करें।"
-      );
-
-
-    } finally {
-
-      if (
-        currentRequest ===
-        requestId.current
-      ) {
-
-        setLoading(false);
+        if (
+          currentRequest ===
+          requestId.current
+        ) {
+          setLoading(false);
+        }
 
       }
 
-    }
-
-  };
-
+    },
+    []
+  );
 
   // ====================================================
   // CITY SELECTED
@@ -230,25 +198,30 @@ function Panchang() {
 
   const handleCitySelect = (city) => {
 
-    // Only update shared city.
-    // The effect below will fetch Panchang.
-
     setSelectedCity(city);
 
   };
 
-
   // ====================================================
-  // FETCH WHEN SHARED CITY CHANGES
+  // FETCH WHEN CITY OR DATE CHANGES
   // ====================================================
 
- useEffect(() => {
-  cityRef.current = activeCity;
+  useEffect(() => {
 
-  fetchPanchang(activeCity);
+    fetchPanchang(
+      locationId,
+      selectedDate
+    );
 
-}, [activeCity.id]);
+    return () => {
+      requestId.current += 1;
+    };
 
+  }, [
+    locationId,
+    selectedDate,
+    fetchPanchang,
+  ]);
 
   // ====================================================
   // AUTO REFRESH WHEN INDIA DATE CHANGES
@@ -256,35 +229,52 @@ function Panchang() {
 
   useEffect(() => {
 
-    const interval =
-      setInterval(() => {
+    const updateDate = () => {
 
-        const today =
-          getTodayIST();
+      const today = getTodayIST();
 
+      setSelectedDate((previousDate) =>
+        previousDate === today
+          ? previousDate
+          : today
+      );
 
-        if (
-          cityRef.current &&
-          dateRef.current &&
-          today !== dateRef.current &&
-          !loading
-        ) {
+    };
 
-          fetchPanchang(
-            cityRef.current
-          );
+    const interval = setInterval(
+      updateDate,
+      60000
+    );
 
-        }
+    // Refresh when the visitor returns to the page
 
-      }, 60000);
+    const handleVisibilityChange = () => {
 
+      if (
+        document.visibilityState === "visible"
+      ) {
+        updateDate();
+      }
 
-    return () =>
+    };
+
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+
+    return () => {
+
       clearInterval(interval);
 
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
 
-  }, [loading]);
+    };
 
+  }, []);
 
   // ====================================================
   // UI
@@ -294,26 +284,17 @@ function Panchang() {
 
     <section className={styles.panchang}>
 
-
-      {/* ============================================= */}
-      {/* TOP PANEL                                     */}
-      {/* ============================================= */}
+      {/* TOP PANEL */}
 
       <div className={styles.topPanel}>
 
-
-        {/* =========================================== */}
-        {/* CITY                                        */}
-        {/* =========================================== */}
+        {/* CITY */}
 
         <div className={styles.cityPanel}>
 
           <div className={styles.panelIcon}>
-
             <LuMapPin />
-
           </div>
-
 
           <div className={styles.panelContent}>
 
@@ -321,34 +302,22 @@ function Panchang() {
               अपना शहर चुनें
             </span>
 
-
             <CitySelector
-
               selectedCity={activeCity}
-
-              onCitySelect={
-                handleCitySelect
-              }
-
+              onCitySelect={handleCitySelect}
             />
 
           </div>
 
         </div>
 
-
-        {/* =========================================== */}
-        {/* DATE                                        */}
-        {/* =========================================== */}
+        {/* DATE */}
 
         <div className={styles.datePanel}>
 
           <div className={styles.dateIcon}>
-
             <LuCalendarDays />
-
           </div>
-
 
           <div>
 
@@ -356,45 +325,28 @@ function Panchang() {
               आज की तिथि
             </span>
 
-
             <h2>
 
               {new Intl.DateTimeFormat(
                 "hi-IN",
                 {
-                  timeZone:
-                    "Asia/Kolkata",
-
-                  weekday:
-                    "long",
-
-                  day:
-                    "numeric",
-
-                  month:
-                    "long",
-
-                  year:
-                    "numeric",
+                  timeZone: "Asia/Kolkata",
+                  weekday: "long",
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
                 }
               ).format(
-
                 new Date(
-                  `${getTodayIST()}T12:00:00+05:30`
+                  `${selectedDate}T12:00:00+05:30`
                 )
-
               )}
 
             </h2>
 
-
-            {selectedCity && (
-
-              <p className={styles.locationText}>
-               {activeCity.city}, {activeCity.state}
-              </p>
-
-            )}
+            <p className={styles.locationText}>
+              {activeCity.city}, {activeCity.state}
+            </p>
 
           </div>
 
@@ -402,25 +354,17 @@ function Panchang() {
 
       </div>
 
-
-      {/* ============================================= */}
-      {/* LOADING                                       */}
-      {/* ============================================= */}
+      {/* LOADING */}
 
       {loading && (
 
         <div className={styles.status}>
-
           पंचांग लोड हो रहा है...
-
         </div>
 
       )}
 
-
-      {/* ============================================= */}
-      {/* ERROR                                         */}
-      {/* ============================================= */}
+      {/* ERROR */}
 
       {errorMessage && (
 
@@ -428,48 +372,30 @@ function Panchang() {
           className={styles.error}
           role="alert"
         >
-
           {errorMessage}
-
         </div>
 
       )}
 
+      {/* PANCHANG DETAILS */}
 
-      {/* ============================================= */}
-      {/* PANCHANG DETAILS                              */}
-      {/* ============================================= */}
+      {!loading && panchangData && (
 
-      {!loading &&
-        panchangData && (
+        <PanchangDetails
+          response={panchangData}
+          date={selectedDate}
+        />
 
-          <PanchangDetails
+      )}
 
-            response={
-              panchangData
-            }
-
-            date={
-              selectedDate
-            }
-
-          />
-
-        )}
-
-
-      {/* ============================================= */}
-      {/* EMPTY STATE                                   */}
-      {/* ============================================= */}
+      {/* EMPTY STATE */}
 
       {!loading &&
         !panchangData &&
         !errorMessage && (
 
           <div className={styles.emptyState}>
-
             अपने शहर का पंचांग देखने के लिए ऊपर शहर चुनें।
-
           </div>
 
         )}
@@ -479,6 +405,5 @@ function Panchang() {
   );
 
 }
-
 
 export default Panchang;

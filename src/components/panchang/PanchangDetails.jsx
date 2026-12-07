@@ -1,10 +1,22 @@
-
 import React, { useEffect, useState } from "react";
 
 import {
-  LuFlower2,LuMoon,LuSun,LuOrbit,LuSunrise,LuSunset,LuMoonStar,} from "react-icons/lu"; 
+  LuFlower2,
+  LuMoon,
+  LuSun,
+  LuOrbit,
+  LuSunrise,
+  LuSunset,
+  LuMoonStar,
+  LuCalendarDays,
+} from "react-icons/lu";
+
 import PanchangMuhurat from "./PanchangMuhurat";
 import styles from "./PanchangDetails.module.css";
+
+// ======================================================
+// HINDI TRANSLATIONS
+// ======================================================
 
 const hindiNames = {
   // Days
@@ -17,12 +29,15 @@ const hindiNames = {
   Saturday: "शनिवार",
 
   // Paksha
+  shukla: "शुक्ल पक्ष",
+  krishna: "कृष्ण पक्ष",
   "Shukla Paksha": "शुक्ल पक्ष",
   "Krishna Paksha": "कृष्ण पक्ष",
 
   // Tithi
   Pratipada: "प्रतिपदा",
   Dwitiya: "द्वितीया",
+  Dvitiya: "द्वितीया",
   Tritiya: "तृतीया",
   Chaturthi: "चतुर्थी",
   Panchami: "पंचमी",
@@ -34,6 +49,7 @@ const hindiNames = {
   Dashami: "दशमी",
   Ekadashi: "एकादशी",
   Dwadashi: "द्वादशी",
+  Dvadashi: "द्वादशी",
   Trayodashi: "त्रयोदशी",
   Chaturdashi: "चतुर्दशी",
   Purnima: "पूर्णिमा",
@@ -41,10 +57,12 @@ const hindiNames = {
 
   // Nakshatra
   Ashwini: "अश्विनी",
+  Ashvini: "अश्विनी",
   Bharani: "भरणी",
   Krittika: "कृत्तिका",
   Rohini: "रोहिणी",
   Mrigashirsha: "मृगशिरा",
+  Mrigashira: "मृगशिरा",
   Ardra: "आर्द्रा",
   Punarvasu: "पुनर्वसु",
   Pushya: "पुष्य",
@@ -55,11 +73,13 @@ const hindiNames = {
   UttaraPhalguni: "उत्तराफाल्गुनी",
   "Uttara Phalguni": "उत्तराफाल्गुनी",
   Hasta: "हस्त",
+  Hast: "हस्त",
   Chitra: "चित्रा",
   Swati: "स्वाती",
   Vishakha: "विशाखा",
   Anuradha: "अनुराधा",
   Jyeshta: "ज्येष्ठा",
+  Jyeshtha: "ज्येष्ठा",
   Mula: "मूल",
   PurvaAshadha: "पूर्वाषाढ़ा",
   "Purva Ashadha": "पूर्वाषाढ़ा",
@@ -67,6 +87,7 @@ const hindiNames = {
   "Uttara Ashadha": "उत्तराषाढ़ा",
   Shravana: "श्रवण",
   Dhanishta: "धनिष्ठा",
+  Dhanishtha: "धनिष्ठा",
   Shatabhisha: "शतभिषा",
   PurvaBhadrapada: "पूर्वाभाद्रपद",
   "Purva Bhadrapada": "पूर्वाभाद्रपद",
@@ -108,6 +129,7 @@ const hindiNames = {
   Balava: "बालव",
   Kaulava: "कौलव",
   Taitila: "तैतिल",
+  Gara: "गर",
   Garaja: "गर",
   Vanija: "वणिज",
   Vishti: "विष्टि / भद्रा",
@@ -116,13 +138,121 @@ const hindiNames = {
   Chatushpada: "चतुष्पाद",
   Naga: "नाग",
   Kimstughna: "किंस्तुघ्न",
+
+  // Special Yogas
+  "Sarvartha Siddhi": "सर्वार्थ सिद्धि योग",
+  "Sarvartha Siddhi Yoga": "सर्वार्थ सिद्धि योग",
+  "Amrit Siddhi": "अमृत सिद्धि योग",
+  "Amrit Siddhi Yoga": "अमृत सिद्धि योग",
+  "Ravi Yoga": "रवि योग",
+  "Ravi Pushya": "रवि पुष्य योग",
+  "Ravi Pushya Yoga": "रवि पुष्य योग",
+
+  // Vrats
+  "Devutthana Ekadashi": "देवउठनी एकादशी",
+  "Prabodhini Ekadashi": "प्रबोधिनी एकादशी",
+  "Utpanna Ekadashi": "उत्पन्ना एकादशी",
+  "Rama Ekadashi": "रमा एकादशी",
+  "Mokshada Ekadashi": "मोक्षदा एकादशी",
+
+  "Ganadhipa Sankashti": "गणाधिप संकष्टी चतुर्थी",
+  "Sankashti Chaturthi": "संकष्टी चतुर्थी",
+  "Vinayaka Chaturthi": "विनायक चतुर्थी",
+
+  "Ravi Pradosh": "रवि प्रदोष व्रत",
+  "Soma Pradosh": "सोम प्रदोष व्रत",
+  "Bhauma Pradosh": "भौम प्रदोष व्रत",
+  "Shukra Pradosh": "शुक्र प्रदोष व्रत",
+  "Shani Pradosh": "शनि प्रदोष व्रत",
+
+  "Masik Shivaratri": "मासिक शिवरात्रि",
+
+  "Kartika Purnima": "कार्तिक पूर्णिमा",
+  "Kartika Purnima vrat": "कार्तिक पूर्णिमा व्रत",
+  "Kartika Amavasya": "कार्तिक अमावस्या",
+  "Margasirsha Amavasya": "मार्गशीर्ष अमावस्या",
+  "Margashirsha Amavasya": "मार्गशीर्ष अमावस्या",
+  "Darsha Amavasya": "दर्श अमावस्या",
 };
+
+// ======================================================
+// HINDU MONTHS
+// ======================================================
+
+const monthNames = {
+  Chaitra: "चैत्र",
+  Vaisakha: "वैशाख",
+  Vaishakha: "वैशाख",
+  Jyeshtha: "ज्येष्ठ",
+  Jyaistha: "ज्येष्ठ",
+  Ashadha: "आषाढ़",
+  Shravana: "श्रावण",
+  Sravana: "श्रावण",
+  Bhadrapada: "भाद्रपद",
+  Asvina: "आश्विन",
+  Ashvina: "आश्विन",
+  Ashwin: "आश्विन",
+  Kartika: "कार्तिक",
+  Margasirsha: "मार्गशीर्ष",
+  Margashirsha: "मार्गशीर्ष",
+  Pausha: "पौष",
+  Magha: "माघ",
+  Phalguna: "फाल्गुन",
+};
+
+// ======================================================
+// TRANSLATION HELPERS
+// ======================================================
 
 const translate = (value) =>
   hindiNames[value] || value || "—";
 
-// Get YYYY-MM-DD date according to Indian time
+const translateMonth = (value) =>
+  monthNames[value] || value || "—";
+
+const translateNakshatra = (value) =>
+  translate(value);
+
+const translatePaksha = (value) => {
+
+  const normalized = String(value || "")
+    .trim()
+    .toLowerCase();
+
+  if (
+    normalized === "shukla" ||
+    normalized === "shukla paksha"
+  ) {
+    return "शुक्ल पक्ष";
+  }
+
+  if (
+    normalized === "krishna" ||
+    normalized === "krishna paksha"
+  ) {
+    return "कृष्ण पक्ष";
+  }
+
+  return translate(value);
+};
+
+const translateTithi = (entry) => {
+
+  if (!entry) return "—";
+
+  const name = translate(entry.name);
+
+  return entry.paksha
+    ? `${translatePaksha(entry.paksha)} ${name}`
+    : name;
+};
+
+// ======================================================
+// DATE AND TIME HELPERS
+// ======================================================
+
 const getISTDate = (timestamp) => {
+
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata",
     year: "numeric",
@@ -136,11 +266,11 @@ const getISTDate = (timestamp) => {
   return `${get("year")}-${get("month")}-${get("day")}`;
 };
 
-// Format time in IST
-const formatTime = (dateString) => {
-  if (!dateString) return "—";
+const formatTime = (timestamp) => {
 
-  const date = new Date(dateString);
+  if (!timestamp) return "—";
+
+  const date = new Date(timestamp);
 
   if (Number.isNaN(date.getTime())) return "—";
 
@@ -152,216 +282,967 @@ const formatTime = (dateString) => {
   }).format(date);
 };
 
-// Show today, tomorrow or an actual date
-const formatEndTime = (dateString, referenceDate) => {
+const formatDate = (dateString) => {
+
   if (!dateString) return "—";
 
-  const endDate = new Date(dateString);
+  const date = new Date(
+    `${dateString}T12:00:00+05:30`
+  );
+
+  if (Number.isNaN(date.getTime())) return "—";
+
+  return new Intl.DateTimeFormat("hi-IN", {
+    timeZone: "Asia/Kolkata",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(date);
+};
+
+const formatDateTime = (
+  timestamp,
+  referenceDate
+) => {
+
+  if (!timestamp) return "—";
+
+  const date = new Date(timestamp);
+
+  if (Number.isNaN(date.getTime())) return "—";
+
+  const time = formatTime(timestamp);
+
+  if (getISTDate(date) === referenceDate) {
+    return time;
+  }
+
+  const dateLabel = new Intl.DateTimeFormat("hi-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "numeric",
+    month: "short",
+  }).format(date);
+
+  return `${dateLabel}, ${time}`;
+};
+
+const formatEndTime = (
+  timestamp,
+  referenceDate
+) => {
+
+  if (!timestamp) return "—";
+
+  const endDate = new Date(timestamp);
 
   if (Number.isNaN(endDate.getTime())) return "—";
 
   const endDateIST = getISTDate(endDate);
-  const time = formatTime(dateString);
+  const todayIST = getISTDate(Date.now());
+
+  const time = formatTime(timestamp);
 
   const difference = Math.round(
     (
-      new Date(`${endDateIST}T00:00:00+05:30`).getTime() -
-      new Date(`${referenceDate}T00:00:00+05:30`).getTime()
+      new Date(
+        `${endDateIST}T00:00:00+05:30`
+      ).getTime() -
+      new Date(
+        `${referenceDate}T00:00:00+05:30`
+      ).getTime()
     ) / 86400000
   );
 
-  if (difference === 0) {
-    return `आज ${time} तक`;
+  if (referenceDate === todayIST) {
+
+    if (difference === 0) {
+      return `आज ${time} तक`;
+    }
+
+    if (difference === 1) {
+      return `कल ${time} तक`;
+    }
+
   }
 
-  if (difference === 1) {
-    return `कल ${time} तक`;
-  }
-
-  const formattedDate = new Intl.DateTimeFormat("hi-IN", {
-    timeZone: "Asia/Kolkata",
-    day: "numeric",
-    month: "short",
-  }).format(endDate);
-
-  return `${formattedDate}, ${time} तक`;
+  return `${formatDateTime(
+    timestamp,
+    referenceDate
+  )} तक`;
 };
 
-// Find the Panchang entry active at the current time
-const getActiveEntry = (entries, referenceTime) => {
+const formatRange = (
+  start,
+  end,
+  referenceDate
+) =>
+  `${formatDateTime(
+    start,
+    referenceDate
+  )} – ${formatDateTime(
+    end,
+    referenceDate
+  )}`;
+
+// ======================================================
+// VALIDATE AND SORT DAILY TRANSITIONS
+// ======================================================
+
+const getDailyEntries = (entries, date) => {
+
+  if (!Array.isArray(entries)) return [];
+
+  const dayStart = new Date(
+    `${date}T00:00:00+05:30`
+  ).getTime();
+
+  const dayEnd = dayStart + 86400000;
+
+  return entries
+    .filter((entry) => {
+
+      if (!entry?.starts || !entry?.ends) {
+        return false;
+      }
+
+      const start = new Date(
+        entry.starts
+      ).getTime();
+
+      const end = new Date(
+        entry.ends
+      ).getTime();
+
+      return (
+        Number.isFinite(start) &&
+        Number.isFinite(end) &&
+        end > start &&
+        start < dayEnd &&
+        end > dayStart
+      );
+
+    })
+    .sort(
+      (a, b) =>
+        new Date(a.starts).getTime() -
+        new Date(b.starts).getTime()
+    );
+};
+
+// ======================================================
+// FIND ACTIVE PANCHANG ENTRY
+// ======================================================
+
+const getActiveEntry = (
+  entries,
+  referenceTime
+) => {
+
   if (!Array.isArray(entries)) return null;
 
-  const time = new Date(referenceTime).getTime();
+  const time = new Date(
+    referenceTime
+  ).getTime();
 
   if (Number.isNaN(time)) return null;
 
   return (
     entries.find((entry) => {
-      const start = new Date(entry.start).getTime();
-      const end = new Date(entry.end).getTime();
+
+      const start = new Date(
+        entry.starts
+      ).getTime();
+
+      const end = new Date(
+        entry.ends
+      ).getTime();
 
       return start <= time && time < end;
+
     }) || null
   );
 };
 
+// ======================================================
+// REMOVE IDENTICAL VRAT RECORDS
+// ======================================================
+
+const uniqueVrats = (vrats) => {
+
+  if (!Array.isArray(vrats)) return [];
+
+  const seen = new Set();
+
+  return vrats.filter((vrat) => {
+
+    if (typeof vrat?.name !== "string") {
+      return false;
+    }
+
+    const key = vrat.name
+      .trim()
+      .toLowerCase();
+
+    if (!key || seen.has(key)) {
+      return false;
+    }
+
+    seen.add(key);
+
+    return true;
+
+  });
+};
+
+// ======================================================
+// PANCHANG DETAILS
+// ======================================================
+
+const getVratDescription = (name) => {
+  const value = String(name || "").toLowerCase();
+  if (value.includes("ekadashi")) return "भगवान विष्णु को समर्पित पवित्र एकादशी व्रत।";
+  if (value.includes("pradosh")) return "भगवान शिव की आराधना के लिए रखा जाने वाला प्रदोष व्रत।";
+  if (value.includes("shivaratri")) return "भगवान शिव की पूजा और उपासना का पावन अवसर।";
+  if (value.includes("chaturthi") || value.includes("sankashti")) return "भगवान गणेश की आराधना को समर्पित व्रत।";
+  if (value.includes("amavasya")) return "अमावस्या पर स्नान, दान और पितृ स्मरण की परंपरा है।";
+  if (value.includes("purnima")) return "पूर्णिमा के दिन पूजा, स्नान और दान की परंपरा है।";
+  return "चयनित स्थान के पंचांग में आज सूचीबद्ध व्रत।";
+};
+
 function PanchangDetails({ response, date }) {
-  const [currentTime, setCurrentTime] = useState(
-    () => Date.now()
-  );
 
-  // Update the clock every 30 seconds
+  const [currentTime, setCurrentTime] =
+    useState(() => Date.now());
+
+  // ----------------------------------------------------
+  // LIVE CLOCK
+  // ----------------------------------------------------
+
   useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTime(Date.now());
-    }, 30000);
 
-    return () => clearInterval(interval);
+    const updateClock = () => {
+      setCurrentTime(Date.now());
+    };
+
+    const interval = setInterval(
+      updateClock,
+      30000
+    );
+
+    const handleVisibilityChange = () => {
+
+      if (
+        document.visibilityState === "visible"
+      ) {
+        updateClock();
+      }
+
+    };
+
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange
+    );
+
+    return () => {
+
+      clearInterval(interval);
+
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange
+      );
+
+    };
+
   }, []);
 
-  const data = response?.data;
+  const data = response?.panchang;
+  const transitions = response?.transitions;
 
-  if (!data || !date) return null;
+  if (!data || !transitions || !date) {
+    return null;
+  }
 
   const todayIST = getISTDate(currentTime);
 
-  // Today's values use the current time.
-  // Other dates use noon IST.
-  const referenceTime =
-    date === todayIST
-      ? currentTime
-      : new Date(`${date}T12:00:00+05:30`).getTime();
+  const isToday = date === todayIST;
 
-  const tithi = getActiveEntry(data.tithi, referenceTime);
-  const nakshatra = getActiveEntry(
-    data.nakshatra,
+  const referenceTime = isToday
+    ? currentTime
+    : new Date(
+        `${date}T12:00:00+05:30`
+      ).getTime();
+
+  // ====================================================
+  // COMPLETE DAILY TRANSITIONS
+  // ====================================================
+
+  const tithiEntries = getDailyEntries(
+    transitions.tithi,
+    date
+  );
+
+  const nakshatraEntries = getDailyEntries(
+    transitions.nakshatra,
+    date
+  );
+
+  const yogaEntries = getDailyEntries(
+    transitions.yoga,
+    date
+  );
+
+  const karanaEntries = getDailyEntries(
+    transitions.karana,
+    date
+  );
+
+  // ====================================================
+  // ACTIVE PANCHANG VALUES
+  // ====================================================
+
+  const tithi = getActiveEntry(
+    tithiEntries,
     referenceTime
   );
-  const yoga = getActiveEntry(data.yoga, referenceTime);
-  const karana = getActiveEntry(data.karana, referenceTime);
 
-  
-const details = [
-  {
-    label: "तिथि",
-    value: tithi
-      ? `${translate(tithi.paksha)} ${translate(tithi.name)}`
-      : "—",
-    end: tithi?.end,
-    icon: LuFlower2,
-    theme: "tithi",
-  },
-  {
-    label: "नक्षत्र",
-    value: translate(nakshatra?.name),
-    end: nakshatra?.end,
-    icon: LuMoon,
-    theme: "nakshatra",
-  },
-  {
-    label: "योग",
-    value: translate(yoga?.name),
-    end: yoga?.end,
-    icon: LuSun,
-    theme: "yoga",
-  },
-  {
-    label: "करण",
-    value: translate(karana?.name),
-    end: karana?.end,
-    icon: LuOrbit,
-    theme: "karana",
-  },
-];
+  const nakshatra = getActiveEntry(
+    nakshatraEntries,
+    referenceTime
+  );
 
+  const yoga = getActiveEntry(
+    yogaEntries,
+    referenceTime
+  );
 
-  
-return (
-  <div className={styles.container}>
-    <div className={styles.heading}>
-      <div>
-        <h3>पंचांग विवरण</h3>
-        <p>आज की वैदिक जानकारी</p>
+  const karana = getActiveEntry(
+    karanaEntries,
+    referenceTime
+  );
+
+  const coverage = response.timing_coverage || {};
+
+  // ====================================================
+  // PANCHANG CARDS
+  // ====================================================
+
+  const details = [
+
+    {
+      label: "तिथि",
+      value: translateTithi(tithi),
+      end: tithi?.ends,
+      active: tithi,
+      entries: tithiEntries,
+      complete: coverage.tithi_complete,
+      translateEntry: translateTithi,
+      icon: LuFlower2,
+      theme: "tithi",
+    },
+
+    {
+      label: "नक्षत्र",
+      value: translateNakshatra(nakshatra?.name),
+      end: nakshatra?.ends,
+      active: nakshatra,
+      entries: nakshatraEntries,
+      complete: coverage.nakshatra_complete,
+
+      translateEntry: (entry) =>
+        translateNakshatra(entry.name),
+
+      icon: LuMoon,
+      theme: "nakshatra",
+    },
+
+    {
+      label: "योग",
+      value: translate(yoga?.name),
+      end: yoga?.ends,
+      active: yoga,
+      entries: yogaEntries,
+      complete: coverage.yoga_complete,
+
+      translateEntry: (entry) =>
+        translate(entry.name),
+
+      icon: LuSun,
+      theme: "yoga",
+    },
+
+    {
+      label: "करण",
+      value: translate(karana?.name),
+      end: karana?.ends,
+      active: karana,
+      entries: karanaEntries,
+      complete: coverage.karana_complete,
+
+      translateEntry: (entry) =>
+        translate(entry.name),
+
+      icon: LuOrbit,
+      theme: "karana",
+    },
+
+  ];
+
+  // ====================================================
+  // HINDU CALENDAR
+  // ====================================================
+
+  const hinduMonth = translateMonth(
+    data.masa?.purnimanta ||
+    data.masa?.name
+  );
+
+  const paksha = translatePaksha(
+    tithi?.paksha
+  );
+
+  // ====================================================
+  // TODAY'S VRATS
+  // ====================================================
+
+  const todaysVrats = uniqueVrats(
+    response.todays_vrats
+  );
+
+  // ====================================================
+  // UPCOMING VRATS
+  // ====================================================
+
+  const upcomingVrats = Array.isArray(
+    response.upcoming_vrats
+  )
+    ? response.upcoming_vrats
+    : [];
+
+  // ====================================================
+  // SPECIAL YOGAS
+  // ====================================================
+
+  const allowedSpecialYogas = [
+    "sarvartha_siddhi",
+    "amrit_siddhi",
+    "ravi_yoga",
+    "ravi_pushya",
+  ];
+
+  const specialYogas = (
+    Array.isArray(data.day_yogas?.special_yogas)
+      ? data.day_yogas.special_yogas
+      : []
+  ).filter((item) =>
+    allowedSpecialYogas.includes(item.code)
+  );
+
+  // ====================================================
+  // UI
+  // ====================================================
+
+  const dateObject = new Date(`${date}T12:00:00+05:30`);
+  const datePart = (options) => new Intl.DateTimeFormat("hi-IN", { timeZone: "Asia/Kolkata", ...options }).format(dateObject);
+
+  return (
+
+    <div className={styles.container}>
+
+      {/* ============================================= */}
+      {/* PANCHANG DETAILS                              */}
+      {/* ============================================= */}
+
+      <div className={styles.heading}>
+
+        <div>
+
+          <h3>पंचांग विवरण</h3>
+
+          <p>आज की वैदिक जानकारी</p>
+
+        </div>
+
+        <span className={styles.dayBadge}>
+          {translate(data.weekday)}
+        </span>
+
       </div>
 
-      <span className={styles.dayBadge}>
-        {translate(data.vaara)}
-      </span>
-    </div>
+      <div className={styles.primaryGrid}>
+        <div className={styles.dateCard}>
+          <LuCalendarDays aria-hidden="true" />
+          <span>{isToday ? "आज की तारीख" : "तारीख"}</span>
+          <strong>{datePart({ day: "numeric" })}</strong>
+          <span>{datePart({ month: "long", year: "numeric" })}</span>
+          <span className={styles.dateWeekday}>{translate(data.weekday)}</span>
+        </div>
 
-    <div className={styles.grid}>
-      {details.map((item) => {
-        const Icon = item.icon;
+        {details.map((item) => {
 
-        return (
-          <div
-            className={`${styles.detail} ${styles[item.theme]}`}
-            key={item.label}
-          >
-            <div className={styles.detailIcon}>
-              <Icon />
+          const Icon = item.icon;
+
+          return (
+
+            <div
+              className={`${styles.detail} ${styles[item.theme]}`}
+              key={item.label}
+            >
+
+              {/* CURRENT PANCHANG VALUE */}
+
+              <div className={styles.detailIcon}>
+                <Icon />
+              </div>
+
+              <span className={styles.label}>
+                {item.label}
+              </span>
+
+              <strong>{item.value}</strong>
+
+              {item.end && (
+
+                <small>
+                  {formatEndTime(item.end, date)}
+                </small>
+
+              )}
+
+              {item.active && isToday && (
+
+                <span className={styles.currentBadge}>
+                  वर्तमान
+                </span>
+
+              )}
+
+              {item.complete === false && (
+                <small className={styles.transitionWarning}>समय की जानकारी अपूर्ण है।</small>
+              )}
             </div>
+          );
+        })}
+      </div>
 
-            <span className={styles.label}>
-              {item.label}
+      <section className={styles.calendarStrip} aria-label="हिन्दू मास एवं पक्ष">
+        <div className={styles.calendarStripItem}>
+          <LuCalendarDays aria-hidden="true" />
+          <span>हिन्दू मास: <strong>{data.masa?.adhika === true ? "अधिक " : ""}{hinduMonth}</strong></span>
+        </div>
+        <div className={styles.calendarStripItem}>
+          <LuMoon aria-hidden="true" />
+          <span>पक्ष: <strong>{paksha}</strong></span>
+        </div>
+        <span className={styles.calendarStripNote}>पूर्णिमान्त पंचांग</span>
+      </section>
+
+      <details className={styles.dailyTransitions}>
+        <summary>आज का संपूर्ण पंचांग क्रम</summary>
+        <div className={styles.transitionGrid}>
+          {details.map((item) => (
+            <div key={item.label} className={`${styles.transitionPanel} ${styles[item.theme]}`}>
+              <strong>{item.label}</strong>
+              {/* COMPLETE DAILY TRANSITIONS */}
+
+              <div className={styles.transitionList}>
+
+                <span className={styles.transitionHeading}>
+
+                  {isToday
+                    ? "आज का क्रम"
+                    : "दिन का क्रम"}
+
+                </span>
+
+                {item.entries.length > 0 ? (
+
+                  item.entries.map((entry, index) => {
+
+                    const isActive =
+                      isToday &&
+                      item.active?.starts === entry.starts &&
+                      item.active?.ends === entry.ends;
+
+                    return (
+
+                      <div
+                        key={`${entry.starts}-${index}`}
+                        className={
+                          `${styles.transitionItem} ${
+                            isActive
+                              ? styles.activeTransition
+                              : ""
+                          }`
+                        }
+                      >
+
+                        <div className={styles.transitionName}>
+
+                          {isActive && (
+
+                            <span
+                              className={styles.activeDot}
+                              aria-label="वर्तमान"
+                            />
+
+                          )}
+
+                          <span>
+                            {item.translateEntry(entry)}
+                          </span>
+
+                        </div>
+
+                        <span className={styles.transitionTime}>
+
+                          {formatEndTime(
+                            entry.ends,
+                            date
+                          )}
+
+                        </span>
+
+                      </div>
+
+                    );
+
+                  })
+
+                ) : (
+
+                  <small>
+                    समय की जानकारी उपलब्ध नहीं है।
+                  </small>
+
+                )}
+
+                {item.complete === false && (
+
+                  <small className={styles.transitionWarning}>
+                    दिन के सभी समय उपलब्ध नहीं हैं।
+                  </small>
+
+                )}
+
+              </div>
+
+            </div>
+          ))}
+        </div>
+      </details>
+
+      {/* ============================================= */}
+      {/* HINDU CALENDAR                                */}
+      {/* ============================================= */}
+
+
+
+      {/* ============================================= */}
+      {/* SUN AND MOON                                  */}
+      {/* ============================================= */}
+
+      <section className={styles.solarSection}>
+
+        <div className={styles.heading}>
+
+          <div>
+            <h3>सूर्य एवं चंद्र समय</h3>
+          </div>
+
+        </div>
+
+        <div className={styles.sunTimes}>
+
+          <div className={styles.timeItem}>
+
+            <span className={styles.timeIcon}>
+              <LuSunrise />
             </span>
 
-            <strong>{item.value}</strong>
+            <div>
 
-            {item.end && (
-              <small>
-                {formatEndTime(item.end, date)}
-              </small>
-            )}
+              <span>सूर्योदय</span>
+
+              <strong>
+                {formatTime(data.sunrise)}
+              </strong>
+
+            </div>
+
           </div>
-        );
-      })}
+
+          <div className={styles.timeItem}>
+
+            <span className={styles.timeIcon}>
+              <LuSunset />
+            </span>
+
+            <div>
+
+              <span>सूर्यास्त</span>
+
+              <strong>
+                {formatTime(data.sunset)}
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div className={styles.timeItem}>
+
+            <span className={styles.timeIcon}>
+              <LuMoon />
+            </span>
+
+            <div>
+
+              <span>चंद्रोदय</span>
+
+              <strong>
+
+                {data.moonrise
+                  ? formatTime(data.moonrise)
+                  : coverage.moonrise_complete === true
+                    ? "इस दिन नहीं"
+                    : "उपलब्ध नहीं"}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+          <div className={styles.timeItem}>
+
+            <span className={styles.timeIcon}>
+              <LuMoonStar />
+            </span>
+
+            <div>
+
+              <span>चंद्रास्त</span>
+
+              <strong>
+
+                {data.moonset
+                  ? formatTime(data.moonset)
+                  : coverage.moonset_complete === true
+                    ? "इस दिन नहीं"
+                    : "उपलब्ध नहीं"}
+
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* ============================================= */}
+      {/* TODAY'S VRATS                                 */}
+      {/* ============================================= */}
+
+
+
+      {/* ============================================= */}
+      {/* AUSPICIOUS AND INAUSPICIOUS TIMINGS            */}
+      {/* ============================================= */}
+
+      <div className={styles.observanceGrid}>
+      <section className={styles.vratSection}>
+
+        <div className={styles.heading}>
+
+          <div>
+            <h3>आज के व्रत एवं पर्व</h3>
+          </div>
+
+        </div>
+
+        {todaysVrats.length > 0 ? (
+
+          <div className={styles.vratList}>
+
+            {todaysVrats.map((vrat, index) => (
+
+              <div
+                className={styles.vratItem}
+                key={`${vrat.slug}-${index}`}
+              >
+
+                <div className={styles.vratArtwork} aria-hidden="true"><LuFlower2 /></div>
+                <div className={styles.vratCopy}>
+                  <span>आज का पावन व्रत</span>
+                  <strong>{translate(vrat.name)}</strong>
+                  <p className={styles.vratDescription}>{getVratDescription(vrat.name)}</p>
+                </div>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        ) : (
+
+          <p className={styles.emptyMessage}>
+            आज कोई व्रत सूचीबद्ध नहीं है।
+          </p>
+
+        )}
+
+      </section>
+      <section className={styles.upcomingVratSection}>
+
+        <div className={styles.heading}>
+
+          <div>
+
+            <h3>आगामी व्रत एवं पर्व</h3>
+
+            <p>इस महीने के आगामी व्रत</p>
+
+          </div>
+
+        </div>
+
+        {upcomingVrats.length > 0 ? (
+
+          <div className={styles.upcomingVratList} role="region" aria-label="आगामी व्रतों की सूची">
+
+            {upcomingVrats.map((item) => (
+
+              <div
+                className={styles.upcomingVratItem}
+                key={item.date}
+              >
+
+                <div className={styles.upcomingVratDate}>
+
+                  <strong>{new Intl.DateTimeFormat("hi-IN", { timeZone: "Asia/Kolkata", day: "numeric" }).format(new Date(`${item.date}T12:00:00+05:30`))}</strong>
+                  <span>{new Intl.DateTimeFormat("hi-IN", { timeZone: "Asia/Kolkata", month: "long" }).format(new Date(`${item.date}T12:00:00+05:30`))}</span>
+
+
+                </div>
+
+                <div className={styles.upcomingVratNames}>
+
+                  {uniqueVrats(item.vrats).map(
+                    (vrat, index) => (
+
+                      <strong
+                        key={`${vrat.slug}-${index}`}
+                      >
+
+                        {translate(vrat.name)}
+
+                      </strong>
+
+                    )
+                  )}
+
+                  <small>{new Intl.DateTimeFormat("hi-IN", { timeZone: "Asia/Kolkata", weekday: "long" }).format(new Date(`${item.date}T12:00:00+05:30`))}</small>
+
+                </div>
+
+              </div>
+
+            ))}
+
+          </div>
+
+        ) : (
+
+          <p className={styles.emptyMessage}>
+            इस महीने कोई अन्य व्रत सूचीबद्ध नहीं है।
+          </p>
+
+        )}
+
+      </section>
+      </div>
+
+
+      <PanchangMuhurat
+        response={response}
+        date={date}
+      />
+
+      {/* ============================================= */}
+      {/* SPECIAL YOGAS                                 */}
+      {/* ============================================= */}
+
+      <section className={styles.specialYogaSection}>
+
+        <div className={styles.heading}>
+
+          <div>
+            <h3>विशेष योग</h3>
+          </div>
+
+        </div>
+
+        {specialYogas.length > 0 ? (
+
+          <div className={styles.specialYogaList}>
+
+            {specialYogas.map((item, index) => (
+
+              <div
+                className={styles.specialYogaItem}
+                key={`${item.code}-${index}`}
+              >
+
+                <strong>
+                  {translate(item.name)}
+                </strong>
+
+                {(Array.isArray(item.spans)
+                  ? item.spans
+                  : []
+                ).map((span, spanIndex) => (
+
+                  <small key={spanIndex}>
+
+                    {formatRange(
+                      span.starts,
+                      span.ends,
+                      date
+                    )}
+
+                  </small>
+
+                ))}
+
+              </div>
+
+            ))}
+
+          </div>
+
+        ) : (
+
+          <p className={styles.emptyMessage}>
+            आज कोई विशेष योग सूचीबद्ध नहीं है।
+          </p>
+
+        )}
+
+      </section>
+
+      {/* ============================================= */}
+      {/* UPCOMING VRATS                                */}
+      {/* ============================================= */}
+
+
     </div>
 
-    <div className={styles.sunTimes}>
-      <div className={styles.timeItem}>
-        <span className={styles.timeIcon}>
-          <LuSunrise />
-        </span>
-        <div>
-          <span>सूर्योदय</span>
-          <strong>{formatTime(data.sunrise)}</strong>
-        </div>
-      </div>
-
-      <div className={styles.timeItem}>
-        <span className={styles.timeIcon}>
-          <LuSunset />
-        </span>
-        <div>
-          <span>सूर्यास्त</span>
-          <strong>{formatTime(data.sunset)}</strong>
-        </div>
-      </div>
-
-      <div className={styles.timeItem}>
-        <span className={styles.timeIcon}>
-          <LuMoon />
-        </span>
-        <div>
-          <span>चंद्रोदय</span>
-          <strong>{formatTime(data.moonrise)}</strong>
-        </div>
-      </div>
-
-      <div className={styles.timeItem}>
-        <span className={styles.timeIcon}>
-          <LuMoonStar />
-        </span>
-        <div>
-          <span>चंद्रास्त</span>
-          <strong>{formatTime(data.moonset)}</strong>
-        </div>
-      </div>
-    </div>
-    <PanchangMuhurat sunrise={data.sunrise} sunset={data.sunset} date={date}/>
-  </div>
-);
+  );
 
 }
 

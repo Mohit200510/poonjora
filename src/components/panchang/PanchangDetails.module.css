@@ -1,266 +1,192 @@
-
 .container {
-  padding-top: 28px;
-}
-
-.heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 22px;
-}
-
-.heading h3 {
-  color: #36014f;
-  font-size: 23px;
-  font-weight: 800;
-  margin: 0 0 5px;
-}
-
-.heading p {
-  color: #8b7c8c;
-  font-size: 13px;
-  margin: 0;
-}
-
-.dayBadge {
-  background: #f6edf7;
-  color: #36014f;
-  border: 1px solid #ead8ee;
-  padding: 8px 15px;
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: 600;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.detail {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 10px;
-
+  --ink: #36014f;
+  --gold: #b68a45;
+  --line: #e5d2ae;
+  --muted: #716477;
   min-width: 0;
-  min-height: 205px;
-  padding: 24px 12px;
-
-  border-radius: 16px;
-  border: 1px solid rgba(54, 1, 79, 0.035);
+  padding-top: 24px;
+  color: var(--ink);
+}
+.container *, .container *::before, .container *::after { box-sizing: border-box; }
+.heading { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+.heading h3 { color:var(--ink); font-size:22px; line-height:1.4; font-weight:700; margin:0; }
+.heading p { color:var(--muted); font-size:13px; margin:4px 0 0; }
+.dayBadge { border:1px solid var(--line); background:#fff8e9; padding:6px 13px; border-radius:20px; font-size:13px; flex-shrink:0; }
+.primaryGrid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; align-items:stretch; }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.dateCard { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; min-width:0; text-align:center; padding:22px 10px; border:1px solid #c9a66b; border-radius:15px; background:linear-gradient(145deg,#fffdf7,#fff0d4); }
+.dateCard::before { content:""; position:absolute; inset:6px; border:1px solid #e1c48e; border-radius:10px; pointer-events:none; }
+.dateCard > svg { font-size:28px; color:var(--gold); }
+.dateCard > strong { font-size:clamp(38px,4vw,60px); line-height:1.15; font-weight:700; }
+.dateCard > span { font-size:14px; line-height:1.5; }
+.dateWeekday { border-top:1px solid var(--line); padding-top:8px; }
+.detail { display:flex; flex-direction:column; align-items:center; text-align:center; gap:7px; min-width:0; padding:18px 10px 12px; border:1px solid var(--card-line,#e5d2ae); border-radius:14px; background:var(--card-bg,#fffcf5); }
+.tithi { --card-bg:#fff0ec; --card-line:#e9c4b8; --accent:#a52c58; }
+.nakshatra { --card-bg:#f3edf9; --card-line:#d8c6e8; --accent:#69328e; }
+.yoga { --card-bg:#eef6e9; --card-line:#c9ddc2; --accent:#327b58; }
+.karana { --card-bg:#fff5de; --card-line:#ead3a1; --accent:#a16a18; }
+.detailIcon { display:flex; align-items:center; justify-content:center; width:42px; height:42px; flex-shrink:0; color:var(--accent,var(--gold)); font-size:28px; }
+.label { font-size:15px; font-weight:600; color:var(--accent,var(--ink)); }
+.detail strong { font-size:clamp(16px,1.6vw,21px); line-height:1.5; color:var(--ink); overflow-wrap:anywhere; }
+.detail small { color:var(--muted); font-size:12px; line-height:1.6; }
+.currentBadge { font-size:11px; color:#27633e; font-weight:600; }
+.transitionList { width:100%; margin-top:auto; padding-top:10px; border-top:1px solid var(--card-line); text-align:left; display:flex; flex-direction:column; gap:4px; }
+.transitionHeading { font-size:11px; color:var(--muted); padding:0 5px; }
+.transitionItem { display:flex; flex-direction:column; gap:2px; padding:6px; border:1px solid transparent; border-radius:7px; min-width:0; }
+.transitionName { display:flex; align-items:center; gap:5px; font-size:13px; font-weight:600; line-height:1.5; overflow-wrap:anywhere; }
+.transitionName > span { min-width:0; }
+.transitionTime { color:var(--muted); font-size:12px; line-height:1.5; overflow-wrap:anywhere; }
+.activeTransition { background:#ffffffa6; border-color:var(--card-line); }
+.activeDot { width:6px; height:6px; flex:0 0 6px; background:#27834b; border-radius:50%; }
+.detail .transitionWarning { color:#895916; font-size:11px; }
+.calendarSection,.solarSection,.vratSection,.specialYogaSection,.upcomingVratSection { margin-top:26px; min-width:0; }
+.calendarSection .detail { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:10px; padding:12px; }
+.calendarSection .detailIcon { width:32px; height:32px; font-size:23px; }
+.calendarSection .detail strong { font-size:18px; }
+.sunTimes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:#fffdf7; border:1px solid var(--line); border-radius:14px; padding:18px 8px; }
+.timeItem { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:8px; min-width:0; padding:4px 10px; }
+.timeItem:not(:last-child) { border-right:1px solid var(--line); }
+.timeIcon { display:flex; align-items:center; justify-content:center; color:#b47a26; font-size:34px; }
+.timeItem:nth-child(n+3) .timeIcon { color:#795398; }
+.timeItem > div { display:flex; flex-direction:column; gap:4px; min-width:0; }
+.timeItem > div > span { font-size:14px; color:var(--muted); }
+.timeItem strong { font-size:18px; color:var(--ink); overflow-wrap:anywhere; }
+.vratList { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:12px; }
+.vratItem { display:flex; align-items:center; gap:18px; min-width:0; padding:18px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(110deg,#fff0d5,#fffaf0); }
+.vratArtwork { display:flex; align-items:center; justify-content:center; width:94px; height:94px; flex-shrink:0; border:1px solid #d8b77d; border-radius:50%; background:#fff8e7; color:var(--gold); font-size:42px; }
+.vratCopy { display:flex; flex-direction:column; gap:6px; min-width:0; }
+.vratCopy > span { font-size:12px; color:#8b6228; }
+.vratCopy strong { font-size:22px; line-height:1.5; overflow-wrap:anywhere; }
+.specialYogaList { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.specialYogaItem { display:flex; flex-direction:column; gap:6px; min-width:0; padding:16px; background:#f4f8ef; border:1px solid #cdddc4; border-radius:12px; }
+.specialYogaItem strong { color:#326444; font-size:16px; }
+.specialYogaItem small { color:#536b5c; font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+.upcomingVratList { display:flex; gap:12px; overflow-x:auto; padding:2px 2px 12px; scroll-snap-type:x proximity; scrollbar-width:thin; scrollbar-color:#c6a574 #fff8ec; }
+.upcomingVratList:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.upcomingVratItem { display:flex; flex-direction:column; align-items:center; text-align:center; flex:1 0 145px; min-width:0; gap:12px; padding:12px; border:1px solid var(--line); border-radius:12px; background:#fffdf7; scroll-snap-align:start; }
+.upcomingVratDate { display:flex; flex-direction:column; align-items:center; gap:3px; width:100%; padding:10px 4px; border-radius:8px; background:#f5eaf7; color:var(--ink); }
+.upcomingVratDate strong { font-size:32px; line-height:1.2; }
+.upcomingVratDate span { font-size:13px; }
+.upcomingVratDate small { font-size:12px; color:var(--muted); }
+.upcomingVratNames { display:flex; flex-direction:column; gap:5px; min-width:0; width:100%; }
+.upcomingVratNames strong { font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+.emptyMessage { margin:0; padding:16px; background:#fffdf7; border:1px solid var(--line); border-radius:12px; color:var(--muted); font-size:14px; line-height:1.7; }
+@media(max-width:1100px) {
+ .primaryGrid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+ .dateCard { grid-column:1/-1; flex-direction:row; flex-wrap:wrap; padding:16px; }
+ .dateCard > strong { font-size:32px; }
+ .dateWeekday { border-top:0; padding-top:0; }
+}
+@media(max-width:700px) {
+ .container { padding-top:18px; }
+ .heading { margin-bottom:12px; }
+ .heading h3 { font-size:19px; }
+ .primaryGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+ .dateCard { padding:14px 10px; gap:7px; }
+ .dateCard > span { font-size:12px; }
+ .detail { padding:12px 7px 9px; gap:5px; }
+ .detailIcon { width:34px; height:34px; font-size:25px; }
+ .detail strong { font-size:16px; }
+ .transitionName { font-size:12px; }
+ .transitionTime { font-size:11px; }
+ .calendarSection,.solarSection,.vratSection,.specialYogaSection,.upcomingVratSection { margin-top:22px; }
+ .calendarSection .detail { flex-direction:column; gap:4px; padding:10px; }
+ .calendarSection .detail strong { font-size:16px; }
+ .sunTimes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; padding:8px; }
+ .timeItem { padding:12px 5px; }
+ .timeItem:nth-child(2) { border-right:0; }
+ .timeItem:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+ .timeIcon { font-size:28px; }
+ .timeItem strong { font-size:16px; }
+ .vratItem { padding:13px; gap:12px; }
+ .vratArtwork { width:70px; height:70px; font-size:32px; }
+ .vratCopy strong { font-size:18px; }
+ .specialYogaList { grid-template-columns:1fr; }
+ .upcomingVratItem { flex:0 0 132px; padding:9px; }
+ .upcomingVratList { gap:9px; }
 }
 
-.tithi {
-  background: #fff0ec;
+/* Equal summary cards and independent daily transitions */
+.primaryGrid > .detail, .primaryGrid > .dateCard {
+  aspect-ratio: 1 / 1;
+  justify-content: center;
+  padding: 12px 8px;
+  gap: 6px;
+  min-height: 0;
+}
+.primaryGrid .detailIcon { width: 34px; height: 34px; font-size: 26px; }
+.primaryGrid .detail strong { font-size: clamp(16px, 1.6vw, 22px); }
+.dailyTransitions { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: #fffdf7; }
+.dailyTransitions summary { cursor: pointer; padding: 14px 16px; font-weight: 600; font-size: 15px; }
+.dailyTransitions summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.transitionGrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 10px; padding: 0 12px 12px; }
+.transitionPanel { min-width: 0; padding: 12px; border: 1px solid var(--card-line); border-radius: 10px; background: var(--card-bg); }
+.transitionPanel > strong { color: var(--accent); font-size: 15px; }
+.transitionPanel .transitionList { margin-top: 8px; }
+.transitionWarning { color: #895916 !important; font-size: 11px; }
+@media(max-width:1100px) {
+  .primaryGrid > .dateCard { aspect-ratio: auto; }
+  .primaryGrid > .detail { min-height: 175px; }
+}
+@media(max-width:700px) {
+  .primaryGrid > .detail { min-height: 0; padding: 9px 5px; gap: 4px; }
+  .primaryGrid .detailIcon { width: 26px; height: 26px; font-size: 22px; }
+  .primaryGrid .label { font-size: 13px; }
+  .primaryGrid .detail strong { font-size: 15px; line-height: 1.35; }
+  .primaryGrid .detail small { font-size: 11px; }
+  .transitionGrid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:360px) {
+  .primaryGrid > .detail { aspect-ratio: auto; min-height: 150px; }
 }
 
-.nakshatra {
-  background: #f2edf9;
-}
+/* Featured and upcoming observances */
+.observanceGrid { display:grid; grid-template-columns:minmax(0,45fr) minmax(0,55fr); gap:16px; margin-top:26px; align-items:stretch; }
+.observanceGrid > section { margin:0; min-width:0; padding:16px; border:1px solid var(--line); border-radius:15px; background:#fffaf1; }
+.observanceGrid .heading { min-height:48px; align-items:flex-start; margin-bottom:12px; }
+.observanceGrid .heading h3 { font-size:clamp(18px,1.5vw,22px); }
+.observanceGrid .vratList { display:flex; flex-direction:column; gap:10px; }
+.observanceGrid .vratItem { padding:14px; gap:14px; min-height:150px; }
+.observanceGrid .vratArtwork { width:clamp(68px,7vw,108px); height:clamp(68px,7vw,108px); }
+.vratDescription { margin:0; color:var(--muted); font-size:14px; line-height:1.7; overflow-wrap:anywhere; }
+/* Compact calendar-style upcoming observances */
+.observanceGrid .upcomingVratList { display:flex; flex-direction:column; gap:0; padding:0; overflow:visible; scroll-snap-type:none; }
+.observanceGrid .upcomingVratItem { display:flex; flex-direction:row; align-items:center; text-align:left; flex:none; gap:14px; padding:10px 0; border:0; border-radius:0; background:transparent; }
+.observanceGrid .upcomingVratItem + .upcomingVratItem { border-top:1px solid var(--line); }
+.observanceGrid .upcomingVratDate { flex:0 0 62px; width:62px; box-sizing:border-box; background:#f4e7ef; padding:6px 4px; border:0; border-radius:9px; gap:1px; }
+.observanceGrid .upcomingVratDate strong { font-size:25px; line-height:1.15; }
+.observanceGrid .upcomingVratDate span { font-size:12px; }
+.observanceGrid .upcomingVratNames { flex:1; width:auto; gap:3px; }
+.observanceGrid .upcomingVratNames strong { font-size:15px; line-height:1.5; }
+.observanceGrid .upcomingVratNames small { font-size:12px; color:var(--muted); }
+.observanceGrid { align-items:start; }
+@media(max-width:1000px) { .observanceGrid { grid-template-columns:minmax(0,1fr); } .observanceGrid .heading { min-height:0; } }
+@media(max-width:700px) { .observanceGrid { gap:14px; margin-top:22px; } .observanceGrid > section { padding:12px; } .observanceGrid .vratItem { min-height:0; padding:12px; gap:10px; } .observanceGrid .vratArtwork { width:68px; height:68px; } .vratDescription { font-size:13px; } .observanceGrid .upcomingVratItem { flex:none; gap:10px; padding:9px 0; } .observanceGrid .upcomingVratNames strong { font-size:14px; } }
 
-.yoga {
-  background: #edf5ee;
-}
-
-.karana {
-  background: #fff4dd;
-}
-
-.detailIcon {
+/* Compact Hindu calendar strip */
+.calendarStrip {
   display: flex;
   align-items: center;
   justify-content: center;
-
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-
-  font-size: 26px;
-  color: #36014f;
-}
-
-.tithi .detailIcon {
-  background: #ffdbdc;
-  color: #a52c58;
-}
-
-.nakshatra .detailIcon {
-  background: #e5d8f3;
-  color: #69328e;
-}
-
-.yoga .detailIcon {
-  background: #d5ebd9;
-  color: #327b58;
-}
-
-.karana .detailIcon {
-  background: #ffe7b0;
-  color: #a16a18;
-}
-
-.label {
-  color: #36014f;
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.detail strong {
-  color: #36014f;
-  font-size: clamp(17px, 1.8vw, 23px);
-  font-weight: 700;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.detail small {
-  color: #665a68;
-  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 14px;
+  padding: 14px 18px;
+  min-height: 54px;
+  background: #fcf7eb;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 14px;
   line-height: 1.6;
 }
-
-.sunTimes {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 20px;
-
-  padding: 24px 16px;
-  background: #fffcf7;
-  border: 1px solid #f0e6d9;
-  border-radius: 16px;
-}
-
-.timeItem {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  min-width: 0;
-  padding: 0 10px;
-}
-
-.timeItem:not(:last-child) {
-  border-right: 1px solid #eaded0;
-}
-
-.timeIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 48px;
-  height: 48px;
-  flex-shrink: 0;
-  border-radius: 50%;
-
-  background: #fff0d6;
-  color: #a46a22;
-  font-size: 23px;
-}
-
-.timeItem:nth-child(2) .timeIcon {
-  background: #ffe3d8;
-  color: #bf542b;
-}
-
-.timeItem:nth-child(3) .timeIcon,
-.timeItem:nth-child(4) .timeIcon {
-  background: #eee6f7;
-  color: #69328e;
-}
-
-.timeItem > div {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-}
-
-.timeItem > div > span {
-  color: #66526c;
-  font-size: 13px;
-}
-
-.timeItem strong {
-  color: #36014f;
-  font-size: 17px;
-  white-space: nowrap;
-}
-
-@media (max-width: 1000px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sunTimes {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 24px;
-  }
-
-  .timeItem:nth-child(2) {
-    border-right: none;
-  }
-}
-
-@media (max-width: 600px) {
-  .container {
-    padding-top: 22px;
-  }
-
-  .heading h3 {
-    font-size: 19px;
-  }
-
-  .grid {
-    gap: 10px;
-  }
-
-  .detail {
-    padding: 20px 9px;
-    min-height: 185px;
-    gap: 8px;
-  }
-
-  .detailIcon {
-    width: 46px;
-    height: 46px;
-    font-size: 22px;
-  }
-
-  .label {
-    font-size: 15px;
-  }
-
-  .detail strong {
-    font-size: 17px;
-  }
-
-  .detail small {
-    font-size: 12px;
-  }
-
-  .sunTimes {
-    padding: 18px 10px;
-    gap: 20px 0;
-  }
-
-  .timeItem {
-    gap: 8px;
-    padding: 0 6px;
-  }
-
-  .timeIcon {
-    width: 38px;
-    height: 38px;
-    font-size: 19px;
-  }
-
-  .timeItem strong {
-    font-size: 14px;
-  }
+.calendarStripItem { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.calendarStripItem svg { color: var(--gold); font-size: 21px; flex-shrink: 0; }
+.calendarStripItem strong { font-weight: 700; }
+.calendarStripItem + .calendarStripItem, .calendarStripNote { border-left: 1px solid var(--line); padding-left: 24px; }
+.calendarStripNote { color: var(--muted); font-size: 12px; }
+@media (max-width: 700px) {
+  .calendarStrip { gap: 8px 14px; padding: 10px; font-size: 13px; }
+  .calendarStripItem + .calendarStripItem, .calendarStripNote { border-left: 0; padding-left: 0; }
+  .calendarStripNote { flex-basis: 100%; text-align: center; }
+  .calendarStripItem svg { font-size: 18px; }
 }
