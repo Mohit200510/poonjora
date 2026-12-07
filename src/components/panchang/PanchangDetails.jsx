@@ -2,6 +2,8 @@ import React, { useEffect, useState } from "react";
 
 import {
   LuFlower2,
+  LuSparkles,
+  LuInfo,
   LuMoon,
   LuSun,
   LuOrbit,
@@ -9,6 +11,7 @@ import {
   LuSunset,
   LuMoonStar,
   LuCalendarDays,
+  LuCalendarCheck,
 } from "react-icons/lu";
 
 import PanchangMuhurat from "./PanchangMuhurat";
@@ -172,6 +175,13 @@ const hindiNames = {
   "Kartika Amavasya": "कार्तिक अमावस्या",
   "Margasirsha Amavasya": "मार्गशीर्ष अमावस्या",
   "Margashirsha Amavasya": "मार्गशीर्ष अमावस्या",
+  "Margasirsha Purnima": "मार्गशीर्ष पूर्णिमा",
+  "Margashirsha Purnima": "मार्गशीर्ष पूर्णिमा",
+  "Margasirsha Purnima vrat": "मार्गशीर्ष पूर्णिमा व्रत",
+  "Margashirsha Purnima vrat": "मार्गशीर्ष पूर्णिमा व्रत",
+  "Akhuratha Sankashti": "अखुरथ संकष्टी चतुर्थी",
+  "Akhurath Sankashti": "अखुरथ संकष्टी चतुर्थी",
+  "Akhuratha Sankashti Chaturthi": "अखुरथ संकष्टी चतुर्थी",
   "Darsha Amavasya": "दर्श अमावस्या",
 };
 
@@ -479,9 +489,7 @@ const uniqueVrats = (vrats) => {
       return false;
     }
 
-    const key = vrat.name
-      .trim()
-      .toLowerCase();
+    const key = translate(vrat.name.trim()).toLowerCase();
 
     if (!key || seen.has(key)) {
       return false;
@@ -508,6 +516,28 @@ const getVratDescription = (name) => {
   if (value.includes("purnima")) return "पूर्णिमा के दिन पूजा, स्नान और दान की परंपरा है।";
   return "चयनित स्थान के पंचांग में आज सूचीबद्ध व्रत।";
 };
+
+const yogaDescriptions = {
+  sarvartha_siddhi: "परंपरा के अनुसार शुभ कार्यों के लिए अनुकूल योग।",
+  amrit_siddhi: "वार और नक्षत्र के संयोग से बनने वाला शुभ योग।",
+  ravi_yoga: "परंपरा में शुभ माना जाने वाला सूर्य और चंद्र नक्षत्र का संयोग।",
+  ravi_pushya: "रविवार और पुष्य नक्षत्र के संयोग से बनने वाला योग।",
+};
+
+function YogaTime({ timestamp, date, label }) {
+  const value = timestamp ? new Date(timestamp) : null;
+  if (!value || !Number.isFinite(value.getTime())) {
+    return <div className={styles.yogaTime}><span>{label}</span><strong>उपलब्ध नहीं</strong></div>;
+  }
+  const day = getISTDate(value);
+  const next = getISTDate(new Date(`${date}T00:00:00+05:30`).getTime() + 86400000);
+  const relative = date === getISTDate(Date.now()) ? (day === date ? " • आज" : day === next ? " • कल" : "") : "";
+  return <div className={styles.yogaTime}>
+    <span>{label}{relative}</span>
+    <strong>{new Intl.DateTimeFormat("en-IN", {timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit",hour12:true}).format(value).toUpperCase()}</strong>
+    <small>{new Intl.DateTimeFormat("hi-IN", {timeZone:"Asia/Kolkata",day:"numeric",month:"long"}).format(value)}</small>
+  </div>;
+}
 
 function PanchangDetails({ response, date }) {
 
@@ -764,20 +794,9 @@ function PanchangDetails({ response, date }) {
 
         </div>
 
-        <span className={styles.dayBadge}>
-          {translate(data.weekday)}
-        </span>
-
       </div>
 
       <div className={styles.primaryGrid}>
-        <div className={styles.dateCard}>
-          <LuCalendarDays aria-hidden="true" />
-          <span>{isToday ? "आज की तारीख" : "तारीख"}</span>
-          <strong>{datePart({ day: "numeric" })}</strong>
-          <span>{datePart({ month: "long", year: "numeric" })}</span>
-          <span className={styles.dateWeekday}>{translate(data.weekday)}</span>
-        </div>
 
         {details.map((item) => {
 
@@ -1075,7 +1094,7 @@ function PanchangDetails({ response, date }) {
                 key={`${vrat.slug}-${index}`}
               >
 
-                <div className={styles.vratArtwork} aria-hidden="true"><LuFlower2 /></div>
+                <div className={styles.vratArtwork} aria-hidden="true"><LuCalendarCheck /></div>
                 <div className={styles.vratCopy}>
                   <span>आज का पावन व्रत</span>
                   <strong>{translate(vrat.name)}</strong>
@@ -1113,7 +1132,7 @@ function PanchangDetails({ response, date }) {
 
         {upcomingVrats.length > 0 ? (
 
-          <div className={styles.upcomingVratList} role="region" aria-label="आगामी व्रतों की सूची">
+          <div className={styles.upcomingVratList} tabIndex={0} role="region" aria-label="आगामी व्रतों की सूची">
 
             {upcomingVrats.map((item) => (
 
@@ -1130,6 +1149,7 @@ function PanchangDetails({ response, date }) {
 
                 </div>
 
+                <small className={styles.upcomingWeekday}>{new Intl.DateTimeFormat("hi-IN", { timeZone: "Asia/Kolkata", weekday: "long" }).format(new Date(`${item.date}T12:00:00+05:30`))}</small>
                 <div className={styles.upcomingVratNames}>
 
                   {uniqueVrats(item.vrats).map(
@@ -1146,7 +1166,7 @@ function PanchangDetails({ response, date }) {
                     )
                   )}
 
-                  <small>{new Intl.DateTimeFormat("hi-IN", { timeZone: "Asia/Kolkata", weekday: "long" }).format(new Date(`${item.date}T12:00:00+05:30`))}</small>
+
 
                 </div>
 
@@ -1178,62 +1198,30 @@ function PanchangDetails({ response, date }) {
       {/* ============================================= */}
 
       <section className={styles.specialYogaSection}>
-
-        <div className={styles.heading}>
-
-          <div>
-            <h3>विशेष योग</h3>
-          </div>
-
-        </div>
-
+        <div className={styles.heading}><h3>विशेष योग</h3></div>
         {specialYogas.length > 0 ? (
-
           <div className={styles.specialYogaList}>
-
             {specialYogas.map((item, index) => (
-
-              <div
-                className={styles.specialYogaItem}
-                key={`${item.code}-${index}`}
-              >
-
-                <strong>
-                  {translate(item.name)}
-                </strong>
-
-                {(Array.isArray(item.spans)
-                  ? item.spans
-                  : []
-                ).map((span, spanIndex) => (
-
-                  <small key={spanIndex}>
-
-                    {formatRange(
-                      span.starts,
-                      span.ends,
-                      date
-                    )}
-
-                  </small>
-
-                ))}
-
+              <div className={styles.specialYogaItem} key={`${item.code}-${index}`}>
+                <div className={styles.yogaHeader}>
+                  <span className={styles.yogaIcon}><LuSparkles aria-hidden="true" /></span>
+                  <div><h4>{translate(item.name)}</h4><p>{yogaDescriptions[item.code]}</p></div>
+                </div>
+                {Array.isArray(item.spans) && item.spans.length ? item.spans.map((span, spanIndex) => (
+                  <div className={styles.yogaRange} key={spanIndex}>
+                    <YogaTime timestamp={span?.starts} date={date} label="प्रारंभ" />
+                    <span className={styles.yogaArrow} aria-hidden="true">→</span>
+                    <YogaTime timestamp={span?.ends} date={date} label="समाप्ति" />
+                  </div>
+                )) : <small>समय की जानकारी उपलब्ध नहीं है।</small>}
               </div>
-
             ))}
-
           </div>
-
-        ) : (
-
-          <p className={styles.emptyMessage}>
-            आज कोई विशेष योग सूचीबद्ध नहीं है।
-          </p>
-
-        )}
-
+        ) : <p className={styles.emptyMessage}>आज कोई विशेष योग सूचीबद्ध नहीं है।</p>}
       </section>
+      <footer className={styles.panchangFootnote}>
+        <div className={styles.footnoteText}><LuInfo aria-hidden="true" /><p>पंचांग की जानकारी चयनित स्थान और भारतीय समय (IST) के अनुसार प्रदान की जाती है। शुभ एवं अशुभ समय सूर्योदय, सूर्यास्त, नक्षत्र और पारंपरिक पंचांग गणनाओं पर आधारित हैं। विभिन्न पंचांगों में समय का थोड़ा अंतर संभव है।</p></div>
+      </footer>
 
       {/* ============================================= */}
       {/* UPCOMING VRATS                                */}

@@ -1,5 +1,5 @@
 import React from "react";
-import { LuInfo, LuCircleCheck, LuCircleMinus, LuClock3, LuBan, LuSunrise, LuSun, LuMoon } from "react-icons/lu";
+import { LuCircleCheck, LuCircleMinus, LuClock3, LuBan, LuSunrise, LuSun, LuMoon } from "react-icons/lu";
 import styles from "./PanchangMuhurat.module.css";
 
 const getISTDate = (timestamp) => {
@@ -105,14 +105,6 @@ function PanchangMuhurat({ response, date }) {
       <div className={styles.panels}>
         <MuhuratPanel title="शुभ मुहूर्त" subtitle="परंपरागत शुभ अवधियाँ" icon={LuSun} items={auspiciousMuhurats} date={date} theme="auspicious" />
         <MuhuratPanel title="अशुभ समय" subtitle="परंपरागत अशुभ अवधियाँ" icon={LuClock3} items={inauspiciousMuhurats} date={date} theme="inauspicious" />
-      </div>
-      <div className={styles.infoNote}>
-        <LuInfo className={styles.infoIcon} aria-hidden="true" />
-        <p><strong>कृपया ध्यान दें:</strong>{" "}पंचांग की जानकारी चयनित स्थान और भारतीय समय (IST) के अनुसार प्रदान की जाती है। शुभ एवं अशुभ समय सूर्योदय, सूर्यास्त, नक्षत्र और पारंपरिक पंचांग गणनाओं पर आधारित हैं। विभिन्न पंचांगों में समय का थोड़ा अंतर संभव है।</p>
-      </div>
-      <div className={styles.attribution}>
-        <span>पंचांग डेटा स्रोत</span>
-        <span><a href="https://apiforastrology.com/" target="_blank" rel="noopener noreferrer">API for Astrology</a>{" एवं पूंजोरा की पंचांग गणनाएँ"}</span>
       </div>
     </section>
   );

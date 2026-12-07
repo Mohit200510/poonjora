@@ -120,3 +120,33 @@
   }
   
 }
+
+
+/* PANCHANG DATA SOURCE */
+
+.sourceCredit {
+  margin: 18px auto 0;
+  padding: 0 16px 24px;
+  text-align: center;
+  color: #82777d;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.sourceCredit a {
+  color: #716477;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sourceCredit a:hover {
+  color: #36014f;
+}
+
+@media (max-width: 600px) {
+  .sourceCredit {
+    font-size: 11px;
+    margin-top: 14px;
+    padding-bottom: 20px;
+  }
+}
