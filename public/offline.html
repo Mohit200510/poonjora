@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#36014F" />
+  <meta name="robots" content="noindex" />
+
+  <title>You're Offline | Poonjora</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      font-family: Arial, sans-serif;
+      color: #36014F;
+      padding: 24px;
+    }
+
+    .offline-container {
+      width: 100%;
+      max-width: 340px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      margin-bottom: 36px;
+    }
+
+    .offline-icon {
+      width: 52px;
+      height: 52px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      margin: 0 0 12px;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: #777777;
+      margin: 0 0 28px;
+    }
+
+    button {
+      width: 100%;
+      min-height: 48px;
+      border: none;
+      border-radius: 8px;
+      background: #36014F;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:active {
+      opacity: 0.85;
+    }
+
+    .brand {
+      margin-top: 36px;
+      font-size: 13px;
+      color: #999999;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="offline-container">
+
+    <img
+      src="/icons/icon-192.png"
+      alt="Poonjora"
+      class="logo"
+    />
+
+    <div>
+      <svg
+        class="offline-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M2 8.82a15 15 0 0 1 20 0"/>
+        <path d="M5 12.5a10 10 0 0 1 14 0"/>
+        <path d="M8.5 16a5 5 0 0 1 7 0"/>
+        <circle cx="12" cy="20" r="0.8"/>
+        <path d="M3 3l18 18"/>
+      </svg>
+    </div>
+
+    <h1>You're offline</h1>
+
+    <p>
+      Please check your internet connection
+      and try again.
+    </p>
+
+    <button onclick="window.location.reload()">
+      Try Again
+    </button>
+
+    <div class="brand">poonjora.com</div>
+
+  </main>
+</body>
+</html>
