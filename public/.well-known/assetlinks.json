@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.poonjora.app",
+      "sha256_cert_fingerprints": [
+        "7D:BA:55:CF:58:03:FA:ED:85:A3:61:D0:44:77:CE:66:F0:70:57:82:77:E2:30:88:59:13:8A:BA:F4:F8:29:A6"
+      ]
+    }
+  }
+]
