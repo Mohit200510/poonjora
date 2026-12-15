@@ -107,6 +107,7 @@ export default function FestivalDetails({
   initialContent = null,
 }) {
   const { slug, year } = useParams();
+  const isKharmas = slug === "kharmas";
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -262,7 +263,7 @@ const content = festivalContent;
       setFestivalData(null);
       setFestivalError("");
 
-      if (!selectedCity?.id || !selectedYear) {
+      if (isKharmas || !selectedCity?.id || !selectedYear) {
        setFestivalLoading(false);
       return;
       }
@@ -490,6 +491,19 @@ if (!content) {
         </section>
 
         {/* Dynamic festival date and Tithi information */}
+        {isKharmas ? (
+  <section className={styles.heroFacts}>
+    {content.sections?.muhurat?.[selectedYear]?.items?.map((item) => (
+      <div className={styles.fact} key={item.label}>
+        <CalendarDays />
+        <div>
+          <b>{item.label}</b>
+          <span>{item.value}</span>
+        </div>
+      </div>
+    )) || <Pending>Not available</Pending>}
+  </section>
+) : (
         <section className={styles.heroFacts} aria-label="Festival date and timing summary" aria-busy={festivalLoading}>
           <div className={styles.fact}>
             <CalendarDays />
@@ -523,6 +537,8 @@ if (!content) {
             </div>
           </div>
         </section>
+
+        )}
 
         {/* Navigation tabs */}
         <div className={styles.tabs} aria-label="Festival information sections">
