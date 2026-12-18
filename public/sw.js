@@ -1,4 +1,4 @@
-const CACHE_NAME = "poonjora-offline-v2";
+const CACHE_NAME = "poonjora-offline-v3";
 
 const OFFLINE_URL = "/offline";
 

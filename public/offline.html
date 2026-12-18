@@ -69,10 +69,34 @@
       font-size: 15px;
       font-weight: 600;
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     button:active {
       opacity: 0.85;
+    }
+
+    button:disabled {
+      cursor: wait;
+      opacity: 0.85;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .brand {
@@ -118,12 +142,26 @@
       and try again.
     </p>
 
-    <button onclick="window.location.reload()">
+    <button type="button" onclick="retryConnection(this)">
       Try Again
     </button>
 
     <div class="brand">poonjora.com</div>
 
   </main>
+
+  <script>
+    function retryConnection(button) {
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+
+      button.innerHTML =
+        '<span class="spinner" aria-hidden="true"></span>Connecting...';
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 300);
+    }
+  </script>
 </body>
 </html>
