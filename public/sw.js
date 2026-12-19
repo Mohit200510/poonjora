@@ -6,6 +6,7 @@ const OFFLINE_ASSETS = [
   OFFLINE_URL,
   "/icons/icon-192.png"
 ];
+// km
 
 // Install service worker and cache offline resources
 self.addEventListener("install", (event) => {
